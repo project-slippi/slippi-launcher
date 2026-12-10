@@ -14,12 +14,33 @@ export function generateDisplayPicture(text: string, size = 128) {
 /**
  * Returns the user's Discord avatar URL if they have linked an account with an avatar.
  */
-export function getDiscordAvatarUrl(discord?: DiscordProfile | null) {
-  if (!discord?.avatar) {
+function getDiscordAvatarUrl(discord?: DiscordProfile | null): string | undefined {
+  if (!discord) {
     return undefined;
   }
 
-  return `https://cdn.discordapp.com/avatars/${discord.id}/${discord.avatar}.png?size=256`;
+  if (discord.avatar) {
+    return `https://cdn.discordapp.com/avatars/${discord.id}/${discord.avatar}.png?size=256`;
+  }
+
+  return discordDefaultAvatarUrl(discord.id);
+}
+
+/**
+ * Users without a custom avatar get one of Discord's 6 default avatars, picked from their id. The id
+ * doesn't fit in a Number, hence BigInt. Accessed through window so older browsers fall back to the
+ * first default avatar instead of crashing.
+ */
+function discordDefaultAvatarUrl(discordId: string): string {
+  let index = 0;
+  try {
+    const toBigInt = window.BigInt;
+    index = Number((toBigInt(discordId) >> toBigInt(22)) % toBigInt(6));
+  } catch (err) {
+    // Keep the first default avatar
+  }
+
+  return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
 }
 
 /**
