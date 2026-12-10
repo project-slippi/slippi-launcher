@@ -1,6 +1,6 @@
 import type { PlayKey } from "@dolphin/types";
 
-import type { SubscriptionLevel } from "./graphql_endpoints";
+import type { DiscordAccount, SubscriptionLevel } from "./graphql_endpoints";
 
 export type AvailableMessageType = {
   text: string;
@@ -45,6 +45,7 @@ export type UserData = {
     hasGiftSub: boolean;
   };
   rankedNetplayProfile?: RankedProfile;
+  discord?: DiscordAccount | null;
 };
 
 export type ChatMessageData = {
@@ -56,6 +57,7 @@ export interface SlippiBackendService {
   validateUserId(userId: string): Promise<{ displayName: string; connectCode: string }>;
   fetchUserData(): Promise<UserData | undefined>;
   fetchRankedNetplayProfile(userId: string): Promise<RankedProfile | undefined>;
+  fetchDiscordAccount(userId: string): Promise<DiscordAccount | null>;
   assertPlayKey(playKey: PlayKey): Promise<void>;
   deletePlayKey(): Promise<void>;
   changeDisplayName(name: string): Promise<void>;
