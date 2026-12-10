@@ -5,6 +5,7 @@ import log from "electron-log";
 import React from "react";
 
 import { ConfirmationModal } from "@/components/confirmation_modal/confirmation_modal";
+import { getDisplayPicture } from "@/lib/display_picture";
 import { useDolphinStore } from "@/lib/dolphin/use_dolphin_store";
 import { useAccount } from "@/lib/hooks/use_account";
 import { useAppStore } from "@/lib/hooks/use_app_store";
@@ -175,7 +176,7 @@ export const UserMenu = ({ user, handleError }: { user: AuthUser; handleError: (
       <ButtonBase onClick={handleClick} className={styles.userInfoButton}>
         <UserInfo
           displayName={displayName}
-          displayPicture={user.displayPicture}
+          displayPicture={getDisplayPicture(user.uid, userData?.discord)}
           connectCode={userData?.playKey?.connectCode}
           tier={userData?.activeSubscription.level}
           isVip={userData?.activeSubscription.hasGiftSub}

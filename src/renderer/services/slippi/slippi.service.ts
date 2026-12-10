@@ -186,6 +186,7 @@ class SlippiBackendClient implements SlippiBackendService {
         hasGiftSub: !!sub?.hasGiftSub,
       },
       rankedNetplayProfile,
+      discord: res.data.getUser?.discord ?? null,
     };
   }
 

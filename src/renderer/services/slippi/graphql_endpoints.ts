@@ -13,6 +13,14 @@ type PrivateUserInfo = {
   playKey: Nullable<string>;
 };
 
+export type DiscordAccount = {
+  id: string;
+  username: string;
+  globalName: Nullable<string>;
+  avatar: Nullable<string>;
+  linkedAt: string;
+};
+
 export type RankedNetplayProfile = {
   id: string;
   ratingOrdinal: Nullable<number>;
@@ -32,6 +40,7 @@ type User = {
   activeChatMessages: string[];
   activeSubscription: SubscriptionResult;
   rankedNetplayProfile: Nullable<RankedNetplayProfile>;
+  discord: Nullable<DiscordAccount>;
 };
 
 type DolphinRelease = {
@@ -70,6 +79,7 @@ export const QUERY_GET_USER_DATA: TypedDocumentNode<
         | "rulesAccepted"
         | "activeSubscription"
         | "rankedNetplayProfile"
+        | "discord"
       >
     >;
     getLatestDolphin: Nullable<Pick<DolphinRelease, "version">>;
@@ -100,6 +110,13 @@ export const QUERY_GET_USER_DATA: TypedDocumentNode<
         playKey
       }
       rulesAccepted
+      discord {
+        id
+        username
+        globalName
+        avatar
+        linkedAt
+      }
     }
     getLatestDolphin {
       version

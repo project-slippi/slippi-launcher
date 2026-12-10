@@ -1,6 +1,6 @@
 import type { PlayKey } from "@dolphin/types";
 
-import type { SubscriptionLevel } from "./graphql_endpoints";
+import type { DiscordAccount, SubscriptionLevel } from "./graphql_endpoints";
 
 export type AvailableMessageType = {
   text: string;
@@ -45,6 +45,7 @@ export type UserData = {
     hasGiftSub: boolean;
   };
   rankedNetplayProfile?: RankedProfile;
+  discord?: DiscordAccount | null;
 };
 
 export type ChatMessageData = {
