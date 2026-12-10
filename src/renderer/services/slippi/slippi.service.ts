@@ -11,7 +11,7 @@ import type { GraphQLFormattedError } from "graphql";
 
 import type { AuthService } from "../auth/types";
 import { calculateRank } from "./calculate_rank";
-import type { RankedNetplayProfile } from "./graphql_endpoints";
+import type { DiscordAccount, RankedNetplayProfile } from "./graphql_endpoints";
 import {
   MUTATION_ACCEPT_RULES,
   MUTATION_INIT_NETPLAY,
@@ -20,6 +20,7 @@ import {
   QUERY_CHAT_MESSAGE_DATA,
   QUERY_GET_RANKED_NETPLAY_PROFILE,
   QUERY_GET_USER_DATA,
+  QUERY_GET_USER_DISCORD,
   QUERY_VALIDATE_USER_ID,
 } from "./graphql_endpoints";
 import type { AvailableMessageType, ChatMessageData, RankedProfile, SlippiBackendService, UserData } from "./types";
@@ -207,6 +208,19 @@ class SlippiBackendClient implements SlippiBackendService {
     }
 
     return mapSlippiRankedProfile(netplayProfile);
+  }
+
+  async fetchDiscordAccount(userId: string): Promise<DiscordAccount | null> {
+    const res = await this.client.query({
+      query: QUERY_GET_USER_DISCORD,
+      variables: {
+        fbUid: userId,
+      },
+    });
+
+    handleErrors(res.errors);
+
+    return res.data.getUser?.discord ?? null;
   }
 
   async fetchChatMessageData(userId: string): Promise<ChatMessageData> {

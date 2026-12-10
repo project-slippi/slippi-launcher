@@ -57,6 +57,7 @@ export interface SlippiBackendService {
   validateUserId(userId: string): Promise<{ displayName: string; connectCode: string }>;
   fetchUserData(): Promise<UserData | undefined>;
   fetchRankedNetplayProfile(userId: string): Promise<RankedProfile | undefined>;
+  fetchDiscordAccount(userId: string): Promise<DiscordAccount | null>;
   assertPlayKey(playKey: PlayKey): Promise<void>;
   deletePlayKey(): Promise<void>;
   changeDisplayName(name: string): Promise<void>;

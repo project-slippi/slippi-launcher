@@ -146,6 +146,28 @@ export const QUERY_GET_RANKED_NETPLAY_PROFILE: TypedDocumentNode<
   }
 `;
 
+export const QUERY_GET_USER_DISCORD: TypedDocumentNode<
+  {
+    getUser: Nullable<Pick<User, "fbUid" | "discord">>;
+  },
+  {
+    fbUid: string;
+  }
+> = gql`
+  query GetUserDiscord($fbUid: String) {
+    getUser(fbUid: $fbUid) {
+      fbUid
+      discord {
+        id
+        username
+        globalName
+        avatar
+        linkedAt
+      }
+    }
+  }
+`;
+
 export const QUERY_CHAT_MESSAGE_DATA: TypedDocumentNode<
   {
     getUser: Nullable<{ fbUid: string; activeChatMessages: string[] }>;

@@ -4,6 +4,7 @@ import type { PlayKey } from "@dolphin/types";
 
 import type { AuthService } from "../auth/types";
 import { delayAndMaybeError } from "../utils";
+import type { DiscordAccount } from "./graphql_endpoints";
 import { generateMockChatMessage, generateUserSubscriptionLevel } from "./mock_slippi_data_utils";
 import type { ChatMessageData, RankedProfile, SlippiBackendService, UserData } from "./types";
 import { Rank } from "./types";
@@ -106,6 +107,11 @@ class MockSlippiBackendClient implements SlippiBackendService {
   @delayAndMaybeError(SHOULD_ERROR)
   async fetchRankedNetplayProfile(_userId: string): Promise<RankedProfile | undefined> {
     return Promise.resolve(mockRankedProfile);
+  }
+
+  @delayAndMaybeError(SHOULD_ERROR)
+  async fetchDiscordAccount(_userId: string): Promise<DiscordAccount | null> {
+    return null;
   }
 
   @delayAndMaybeError(SHOULD_ERROR)
