@@ -82,7 +82,7 @@
     "@storybook/addon-links": "9.1.16",
     "@storybook/addon-webpack5-compiler-babel": "^3.0.6",
     "@storybook/preset-scss": "^1.0.3",
-    "@storybook/react-webpack5": "9.1.16",
+    "@storybook/react-webpack5": "11.0.4",
     "@svgr/webpack": "^6.1.2",
     "@teamsupercell/typings-for-css-modules-loader": "^2.5.1",
     "@testing-library/react": "^14.3.1",
