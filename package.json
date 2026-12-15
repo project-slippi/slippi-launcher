@@ -217,7 +217,7 @@
     "react-markdown": "^9.0.1",
     "react-router-dom": "^6.30.6",
     "react-timeago": "^8.3.0",
-    "semver": "^7.7.4",
+    "semver": "^7.8.6",
     "semver-regex": "^3.1.2",
     "stun": "^2.1.0",
     "turndown": "^7.2.2",
