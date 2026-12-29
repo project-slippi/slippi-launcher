@@ -15,6 +15,7 @@ import { TeamElements } from "./team_elements/team_elements";
 export type ReplayDetail = {
   Icon: React.ComponentType;
   label: string;
+  tooltip?: string;
 };
 
 export type ReplayFileAction = {
@@ -98,8 +99,8 @@ export const ReplayFile = React.memo(function ReplayFile({
               flex: 1;
             `}
           >
-            {details.map(({ Icon, label }, i) => (
-              <InfoItem key={i} Icon={Icon} label={label} />
+            {details.map((detail, i) => (
+              <InfoItem key={i} {...detail} />
             ))}
           </div>
           <DraggableFile
@@ -158,29 +159,31 @@ const Outer = styled.div<{
   }
 `;
 
-const InfoItem = React.memo(({ Icon, label }: { Icon: React.ComponentType; label: string }) => {
+const InfoItem = React.memo(({ Icon, label, tooltip }: ReplayDetail) => {
   return (
-    <div
-      css={css`
-        display: flex;
-        align-items: center;
-        margin-right: 20px;
-      `}
-    >
+    <Tooltip title={tooltip ?? ""} describeChild={true} slotProps={{ tooltip: { sx: { whiteSpace: "pre-line" } } }}>
       <div
         css={css`
           display: flex;
-          margin-right: 5px;
-          opacity: 0.6;
-          svg {
-            font-size: 16px;
-          }
+          align-items: center;
+          margin-right: 20px;
         `}
       >
-        <Icon />
+        <div
+          css={css`
+            display: flex;
+            margin-right: 5px;
+            opacity: 0.6;
+            svg {
+              font-size: 16px;
+            }
+          `}
+        >
+          <Icon />
+        </div>
+        <div>{label}</div>
       </div>
-      <div>{label}</div>
-    </div>
+    </Tooltip>
   );
 });
 

@@ -7,7 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "x-generator: i18next-auto-keys CLI\n"
 "Language: es\n"
-"PO-Revision-Date: 2026-12-29T22:40:39.375Z\n"
+"PO-Revision-Date: 2026-12-29T22:40:40.560Z\n"
 
 #: src/renderer/components/activate_online_form/activate_online_form.messages.ts:3:30
 msgid "2-4 uppercase English characters"
@@ -184,6 +184,10 @@ msgstr "Regresar a las repeticiones"
 msgid "Beta (Mainline)"
 msgstr "Beta (Mainline)"
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:10:20
+msgid "Bonus mode"
+msgstr ""
+
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:9:50
 #. {0} broadcastDuration: string
 msgid "Broadcast ended after {0}"
@@ -325,6 +329,10 @@ msgstr "El código es demasiado largo"
 msgid "Code is too short"
 msgstr "El código es demasiado corto"
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:9:19
+msgid "Coin mode"
+msgstr ""
+
 #: src/renderer/pages/settings/dolphin_settings/dolphin_settings.messages.ts:10:33
 msgid "Configure Dolphin"
 msgstr "Configurar Dolphin"
@@ -425,6 +433,15 @@ msgstr "Archivo actual"
 #: src/renderer/pages/replays/replay_browser/replay_browser.messages.ts:4:24
 msgid "Current folder"
 msgstr "Carpeta actual"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:7:22
+msgid "Custom rules"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:17:35
+#. {0} ratio: string
+msgid "Damage ratio: {0}"
+msgstr ""
 
 #: src/renderer/pages/settings/chat_settings/chat_settings.messages.ts:4:18
 msgid "Default"
@@ -741,6 +758,10 @@ msgstr "¿Olvidaste tu contraseña?"
 msgid "Found {0, plural, one {# tournament} other {# tournaments}} near {1}, {2}."
 msgstr "Se encontró {0, plural, one {# torneo} other {# torneos}} cerca de {1}, {2}."
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:16:26
+msgid "Friendly fire off"
+msgstr ""
+
 #: src/renderer/pages/settings/create.messages.ts:3:15
 msgid "Game"
 msgstr "Juego"
@@ -882,6 +903,10 @@ msgstr "Número de puerto inválido"
 #: src/renderer/pages/spectate/share_gameplay_block/start_broadcast_dialog.messages.ts:2:30
 msgid "Invalid user ID format"
 msgstr "Formato de ID de usuario inválido"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:15:18
+msgid "Items on"
+msgstr ""
 
 #: src/renderer/components/footer/footer.messages.ts:4:22
 #: src/renderer/pages/settings/help_page/support_box/support_box.messages.ts:7:22
@@ -1122,6 +1147,10 @@ msgstr "No hay conexiones de consola guardadas"
 #: src/renderer/pages/replays/replay_file_stats/replay_file_stats.messages.ts:6:26
 msgid "No stats computed"
 msgstr "No se calcularon estadísticas"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:13:18
+msgid "No timer"
+msgstr ""
 
 #: src/renderer/pages/home/overview/melee_majors_carousel/melee_majors_carousel.messages.ts:3:24
 msgid "No upcoming events"
@@ -1726,6 +1755,11 @@ msgstr "Iniciando..."
 msgid "Status"
 msgstr "Estado"
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:11:31
+#. {0} stocks: string
+msgid "Stocks: {0}"
+msgstr ""
+
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:7:24
 msgid "Stop Broadcast"
 msgstr "Detener transmisión"
@@ -1867,6 +1901,19 @@ msgstr "Esto eliminará todas tus configuraciones de {0}."
 
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:2:24
 msgid "Time before auto-refresh turns off again. Click to extend by an hour."
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:8:19
+msgid "Time mode"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:14:24
+msgid "Timer counts up"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:12:28
+#. {0} time: string
+msgid "Timer: {0}"
 msgstr ""
 
 #: src/renderer/components/login_form/login_form.messages.ts:8:35

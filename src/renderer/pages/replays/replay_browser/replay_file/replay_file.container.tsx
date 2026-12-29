@@ -8,15 +8,18 @@ import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
 import SportsCricket from "@mui/icons-material/SportsCricket";
 import TimerIcon from "@mui/icons-material/Timer";
 import TrackChangesIcon from "@mui/icons-material/TrackChanges";
+import TuneIcon from "@mui/icons-material/Tune";
 import type { FileResult } from "@replays/types";
 import { frameToGameTimer, GameMode, stages as stageUtils } from "@slippi/slippi-js";
 import { groupBy } from "common/group_by";
 import React, { useCallback, useMemo } from "react";
 
 import { useReplays } from "@/lib/hooks/use_replays";
-import { convertFrameCountToDurationString, monthDayHourFormat } from "@/lib/time";
+import { convertFrameCountToDurationString, formatTimerSeconds, monthDayHourFormat } from "@/lib/time";
 import { getStageImage } from "@/lib/utils";
 
+import type { CustomRule } from "./custom_rules";
+import { getCustomRules } from "./custom_rules";
 import { DraggableFile } from "./draggable_file";
 import type { ReplayDetail, ReplayFileAction } from "./replay_file";
 import { ReplayFile as ReplayFileImpl } from "./replay_file";
@@ -123,8 +126,9 @@ export const ReplayFileContainer = React.memo(function ReplayFileContainer({
       timerType: game.timerType,
       startingTimerSeconds: game.startingTimerSeconds,
       stageName,
+      customRules: getCustomRules(game),
     });
-  }, [game.lastFrame, game.mode, game.startTime, game.startingTimerSeconds, game.timerType, stageName]);
+  }, [game, stageName]);
 
   const players = useMemo((): PlayerInfo[][] => {
     const teams = Object.values(groupBy(game.players, (p) => (game.isTeams ? p.teamId : p.port)));
@@ -175,6 +179,7 @@ const generateReplayDetails = ({
   lastFrame,
   timerType,
   startingTimerSeconds,
+  customRules,
 }: {
   date: Date;
   stageName: string;
@@ -182,6 +187,7 @@ const generateReplayDetails = ({
   lastFrame?: number;
   timerType?: number;
   startingTimerSeconds?: number;
+  customRules: CustomRule[];
 }): ReplayDetail[] => {
   const replayDetails: ReplayDetail[] = [
     {
@@ -204,7 +210,36 @@ const generateReplayDetails = ({
     Icon: getReplayStageIcon(gameMode),
     label: stageName,
   });
+
+  if (customRules.length > 0) {
+    replayDetails.push({
+      Icon: TuneIcon,
+      label: Messages.customRules(),
+      tooltip: customRules.map(formatCustomRule).join("\n"),
+    });
+  }
   return replayDetails;
+};
+
+const formatCustomRule = (rule: CustomRule): string => {
+  switch (rule.type) {
+    case "inGameMode":
+      return { time: Messages.timeMode, coin: Messages.coinMode, bonus: Messages.bonusMode }[rule.mode]();
+    case "stocks":
+      return Messages.stocks(rule.stocks.join(" / "));
+    case "timer":
+      return Messages.timer(formatTimerSeconds(rule.seconds));
+    case "noTimer":
+      return Messages.noTimer();
+    case "countUpTimer":
+      return Messages.timerCountsUp();
+    case "itemsOn":
+      return Messages.itemsOn();
+    case "friendlyFireOff":
+      return Messages.friendlyFireOff();
+    case "damageRatio":
+      return Messages.damageRatio(String(Math.round(rule.ratio * 100) / 100));
+  }
 };
 
 const getReplayStageIcon = (gameMode: number | undefined): React.ComponentType => {

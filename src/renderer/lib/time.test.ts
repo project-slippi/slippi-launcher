@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatRelativeDate } from "./time";
+import { formatRelativeDate, formatTimerSeconds } from "./time";
 
 const NOW = new Date("2026-08-06T20:00:00-04:00");
 const HOUR = 60 * 60 * 1000;
@@ -87,5 +87,19 @@ describe("formatRelativeDate", () => {
     it("should throw on an invalid date", () => {
       expect(() => formatRelativeDate(new Date("invalid"))).toThrow("Invalid targetDate");
     });
+  });
+});
+
+describe("formatTimerSeconds", () => {
+  it("should pad the seconds", () => {
+    expect(formatTimerSeconds(65)).toBe("1:05");
+  });
+
+  it("should format the standard timer", () => {
+    expect(formatTimerSeconds(480)).toBe("8:00");
+  });
+
+  it("should not roll minutes over into hours", () => {
+    expect(formatTimerSeconds(5940)).toBe("99:00");
   });
 });

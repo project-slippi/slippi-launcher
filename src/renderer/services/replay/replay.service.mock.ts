@@ -9,9 +9,10 @@ import type {
   SearchGamesResult,
 } from "@replays/types";
 import type { StadiumStatsType, StatsType } from "@slippi/slippi-js";
+import { GameMode, ItemSpawnType } from "@slippi/slippi-js";
 
 import { delayAndMaybeError } from "../utils";
-import { aMockFileResultWith, aMockFolderResultWith } from "./mocks";
+import { aMockFileResultWith, aMockFolderResultWith, aMockGameWith } from "./mocks";
 
 const SHOULD_ERROR = false;
 
@@ -29,7 +30,14 @@ class MockReplayClient implements ReplayService {
   @delayAndMaybeError(SHOULD_ERROR)
   async searchGames(options: SearchGamesOptions): Promise<SearchGamesResult> {
     const folderPath = options.folderPath ?? "/default/folder";
-    const files = [1, 2, 3, 4].map((i) => aMockFileResultWith(folderPath, { fileName: `Game${i}.slp` }));
+    const customRulesGame = aMockGameWith({
+      mode: GameMode.VS,
+      itemSpawnBehavior: ItemSpawnType.MEDIUM,
+      players: aMockGameWith().players.map((player) => ({ ...player, startStocks: 1 })),
+    });
+    const files = [1, 2, 3, 4].map((i) =>
+      aMockFileResultWith(folderPath, { fileName: `Game${i}.slp`, ...(i === 2 && { game: customRulesGame }) }),
+    );
     return {
       files,
       continuation: undefined,

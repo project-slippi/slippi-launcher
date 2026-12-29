@@ -173,6 +173,10 @@ msgstr ""
 msgid "Beta (Mainline)"
 msgstr ""
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:10:20
+msgid "Bonus mode"
+msgstr ""
+
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:9:50
 #. {0} broadcastDuration: string
 msgid "Broadcast ended after {0}"
@@ -312,6 +316,10 @@ msgstr ""
 msgid "Code is too short"
 msgstr ""
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:9:19
+msgid "Coin mode"
+msgstr ""
+
 #: src/renderer/pages/settings/dolphin_settings/dolphin_settings.messages.ts:10:33
 msgid "Configure Dolphin"
 msgstr ""
@@ -411,6 +419,15 @@ msgstr ""
 
 #: src/renderer/pages/replays/replay_browser/replay_browser.messages.ts:4:24
 msgid "Current folder"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:7:22
+msgid "Custom rules"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:17:35
+#. {0} ratio: string
+msgid "Damage ratio: {0}"
 msgstr ""
 
 #: src/renderer/pages/settings/chat_settings/chat_settings.messages.ts:4:18
@@ -713,6 +730,10 @@ msgstr ""
 msgid "Found {0, plural, one {# tournament} other {# tournaments}} near {1}, {2}."
 msgstr ""
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:16:26
+msgid "Friendly fire off"
+msgstr ""
+
 #: src/renderer/pages/settings/create.messages.ts:3:15
 msgid "Game"
 msgstr ""
@@ -851,6 +872,10 @@ msgstr ""
 
 #: src/renderer/pages/spectate/share_gameplay_block/start_broadcast_dialog.messages.ts:2:30
 msgid "Invalid user ID format"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:15:18
+msgid "Items on"
 msgstr ""
 
 #: src/renderer/components/footer/footer.messages.ts:4:22
@@ -1089,6 +1114,10 @@ msgstr ""
 
 #: src/renderer/pages/replays/replay_file_stats/replay_file_stats.messages.ts:6:26
 msgid "No stats computed"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:13:18
+msgid "No timer"
 msgstr ""
 
 #: src/renderer/pages/home/overview/melee_majors_carousel/melee_majors_carousel.messages.ts:3:24
@@ -1663,6 +1692,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:11:31
+#. {0} stocks: string
+msgid "Stocks: {0}"
+msgstr ""
+
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:7:24
 msgid "Stop Broadcast"
 msgstr ""
@@ -1791,6 +1825,19 @@ msgstr ""
 
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:2:24
 msgid "Time before auto-refresh turns off again. Click to extend by an hour."
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:8:19
+msgid "Time mode"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:14:24
+msgid "Timer counts up"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:12:28
+#. {0} time: string
+msgid "Timer: {0}"
 msgstr ""
 
 #: src/renderer/components/login_form/login_form.messages.ts:8:35
