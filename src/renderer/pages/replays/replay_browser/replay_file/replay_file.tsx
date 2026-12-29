@@ -53,6 +53,7 @@ export const ReplayFile = React.memo(function ReplayFile({
         css={css`
           display: flex;
           flex: 1;
+          min-width: 0;
           flex-direction: column;
           justify-content: center;
           padding: 10px;
