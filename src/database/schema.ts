@@ -9,7 +9,7 @@
  * Boolean Fields:
  * - SQLite stores booleans as integers: 0 = false, 1 = true
  * - Use SQLiteBoolean and SQLiteBooleanNullable type aliases for clarity
- * - Fields: is_ranked, is_teams, is_winner
+ * - Fields: is_ranked, is_teams, is_winner, friendly_fire
  *
  * Session Handling:
  * - session_id groups games into sessions (no FK for flexibility)
@@ -101,6 +101,12 @@ export type GameTable = {
   session_id: string | null; // Part of composite index; NULL means single-game session
   game_number: ColumnType<number, number | undefined>; // Part of composite index; game sequence in session
   tiebreak_number: ColumnType<number, number | undefined>; // Tiebreaker game number
+  // For the columns below, NULL means unknown: the file was not read for it, or could not be read
+  in_game_mode: number | null; // 0=time, 32=stock, 64=coin, 96=bonus
+  friendly_fire: SQLiteBooleanOrNull; // Boolean: 0=off, 1=on
+  item_spawn: number | null; // Item spawn frequency: 255=off, other values are on
+  damage_ratio: number | null; // 1.0 is standard
+  minor_scene: number | null; // 2=normal VS game, 3=VS sudden death
 };
 
 export type GameRecord = Selectable<GameTable>;

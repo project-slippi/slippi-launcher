@@ -38,6 +38,12 @@ export function mapGameRecordToFileResult(
       lastFrame: gameAndFileRecord.last_frame ?? undefined,
       timerType: gameAndFileRecord.timer_type ?? undefined,
       startingTimerSeconds: gameAndFileRecord.starting_timer_secs ?? undefined,
+      inGameMode: gameAndFileRecord.in_game_mode ?? undefined,
+      friendlyFireEnabled:
+        gameAndFileRecord.friendly_fire === null ? undefined : Boolean(gameAndFileRecord.friendly_fire),
+      itemSpawnBehavior: gameAndFileRecord.item_spawn ?? undefined,
+      damageRatio: gameAndFileRecord.damage_ratio ?? undefined,
+      minorScene: gameAndFileRecord.minor_scene ?? undefined,
     },
   };
 }

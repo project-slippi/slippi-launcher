@@ -4,7 +4,7 @@ import type { ExpressionOrFactory, Kysely, OperandValueExpressionOrList, SqlBool
 
 import { applyFilters } from "../filters/apply";
 import type { ReplayFilter } from "../filters/types";
-import type { Database, GameRecord, NewGame } from "../schema";
+import type { Database, GameRecord, GameUpdate, NewGame } from "../schema";
 
 type DB = Kysely<Database>;
 
@@ -13,6 +13,11 @@ const SQLITE_PARAM_LIMIT_BATCH_SIZE = 500;
 export class GameRepository {
   static async insertGame(db: DB, game: NewGame): Promise<GameRecord> {
     return db.insertInto("game").values(game).returningAll().executeTakeFirstOrThrow();
+  }
+
+  static async setMissingGameRules(db: DB, gameId: number, rules: GameUpdate): Promise<void> {
+    // SQLite can reuse the id of a deleted game, so never overwrite rules that are already set
+    await db.updateTable("game").set(rules).where("_id", "=", gameId).where("item_spawn", "is", null).execute();
   }
 
   static async findGameByFileId(db: DB, fileId: number) {
