@@ -128,6 +128,10 @@ msgstr ""
 msgid "Are you sure?"
 msgstr ""
 
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:9:29
+msgid "Auto-connect"
+msgstr ""
+
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:3:22
 msgid "Auto-refresh"
 msgstr ""
@@ -137,6 +141,13 @@ msgstr ""
 msgid ""
 "Auto-update to version {0} failed. Try manually downloading the latest "
 "version from slippi.gg."
+msgstr ""
+
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:11:5
+msgid ""
+"Automatically connect to saved consoles when discovered. Manually "
+"disconnected consoles will remain disconnected until manually reconnected "
+"or Auto-connect is toggled."
 msgstr ""
 
 #: src/renderer/pages/settings/advanced_app_settings/advanced_app_settings.messages.ts:3:39

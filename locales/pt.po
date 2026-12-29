@@ -7,7 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "x-generator: i18next-auto-keys CLI\n"
 "Language: pt-BR\n"
-"PO-Revision-Date: 2026-08-23T13:54:17.822Z\n"
+"PO-Revision-Date: 2026-12-29T22:40:39.360Z\n"
 
 #: src/renderer/components/activate_online_form/activate_online_form.messages.ts:3:30
 msgid "2-4 uppercase English characters"
@@ -139,6 +139,10 @@ msgstr "Tem certeza de que deseja sair?"
 msgid "Are you sure?"
 msgstr "Tem certeza?"
 
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:9:29
+msgid "Auto-connect"
+msgstr ""
+
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:3:22
 msgid "Auto-refresh"
 msgstr ""
@@ -151,6 +155,13 @@ msgid ""
 msgstr ""
 "Falha na atualização automática para a versão {0}. Tente baixar a versão "
 "mais recente manualmente em slippi.gg."
+
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:11:5
+msgid ""
+"Automatically connect to saved consoles when discovered. Manually "
+"disconnected consoles will remain disconnected until manually reconnected "
+"or Auto-connect is toggled."
+msgstr ""
 
 #: src/renderer/pages/settings/advanced_app_settings/advanced_app_settings.messages.ts:3:39
 msgid "Automatically install Slippi Launcher updates when they become available."
