@@ -46,6 +46,11 @@ export function aMockGameWith(opts: Partial<GameInfo> = {}): GameInfo {
     lastFrame: 15477,
     timerType: 0b10,
     startingTimerSeconds: 480,
+    inGameMode: 32,
+    friendlyFireEnabled: true,
+    itemSpawnBehavior: 255,
+    damageRatio: 1,
+    minorScene: 2,
     ...opts,
   };
 }

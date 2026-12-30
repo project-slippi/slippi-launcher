@@ -7,7 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "x-generator: i18next-auto-keys CLI\n"
 "Language: pt-BR\n"
-"PO-Revision-Date: 2026-08-23T13:54:17.822Z\n"
+"PO-Revision-Date: 2026-12-29T22:40:40.545Z\n"
 
 #: src/renderer/components/activate_online_form/activate_online_form.messages.ts:3:30
 msgid "2-4 uppercase English characters"
@@ -139,6 +139,10 @@ msgstr "Tem certeza de que deseja sair?"
 msgid "Are you sure?"
 msgstr "Tem certeza?"
 
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:9:29
+msgid "Auto-connect"
+msgstr ""
+
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:3:22
 msgid "Auto-refresh"
 msgstr ""
@@ -151,6 +155,13 @@ msgid ""
 msgstr ""
 "Falha na atualização automática para a versão {0}. Tente baixar a versão "
 "mais recente manualmente em slippi.gg."
+
+#: src/renderer/pages/console_mirror/console_mirror.messages.ts:11:5
+msgid ""
+"Automatically connect to saved consoles when discovered. Manually "
+"disconnected consoles will remain disconnected until manually reconnected "
+"or Auto-connect is toggled."
+msgstr ""
 
 #: src/renderer/pages/settings/advanced_app_settings/advanced_app_settings.messages.ts:3:39
 msgid "Automatically install Slippi Launcher updates when they become available."
@@ -176,6 +187,10 @@ msgstr "Voltar para replays"
 #: src/renderer/pages/settings/dolphin_settings/dolphin_settings.messages.ts:24:15
 msgid "Beta (Mainline)"
 msgstr "Beta (Mainline)"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:10:20
+msgid "Bonus mode"
+msgstr ""
 
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:9:50
 #. {0} broadcastDuration: string
@@ -318,6 +333,10 @@ msgstr "Código muito longo"
 msgid "Code is too short"
 msgstr "Código muito curto"
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:9:19
+msgid "Coin mode"
+msgstr ""
+
 #: src/renderer/pages/settings/dolphin_settings/dolphin_settings.messages.ts:10:33
 msgid "Configure Dolphin"
 msgstr "Configurar Dolphin"
@@ -418,6 +437,15 @@ msgstr "Arquivo atual"
 #: src/renderer/pages/replays/replay_browser/replay_browser.messages.ts:4:24
 msgid "Current folder"
 msgstr "Pasta atual"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:7:22
+msgid "Custom rules"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:17:35
+#. {0} ratio: string
+msgid "Damage ratio: {0}"
+msgstr ""
 
 #: src/renderer/pages/settings/chat_settings/chat_settings.messages.ts:4:18
 msgid "Default"
@@ -735,6 +763,10 @@ msgstr ""
 "{0, plural, one {Encontrado # torneio} other {Encontrados # torneios}} "
 "perto de {1}, {2}."
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:16:26
+msgid "Friendly fire off"
+msgstr ""
+
 #: src/renderer/pages/settings/create.messages.ts:3:15
 msgid "Game"
 msgstr "Jogo"
@@ -880,6 +912,10 @@ msgstr "Número de porta inválido"
 #: src/renderer/pages/spectate/share_gameplay_block/start_broadcast_dialog.messages.ts:2:30
 msgid "Invalid user ID format"
 msgstr "Formato de ID de usuário inválido"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:15:18
+msgid "Items on"
+msgstr ""
 
 #: src/renderer/components/footer/footer.messages.ts:4:22
 #: src/renderer/pages/settings/help_page/support_box/support_box.messages.ts:7:22
@@ -1122,6 +1158,10 @@ msgstr "Nenhuma conexão de console salva"
 #: src/renderer/pages/replays/replay_file_stats/replay_file_stats.messages.ts:6:26
 msgid "No stats computed"
 msgstr "Nenhuma estatística calculada"
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:13:18
+msgid "No timer"
+msgstr ""
 
 #: src/renderer/pages/home/overview/melee_majors_carousel/melee_majors_carousel.messages.ts:3:24
 msgid "No upcoming events"
@@ -1724,6 +1764,11 @@ msgstr "Iniciando..."
 msgid "Status"
 msgstr "Status"
 
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:11:31
+#. {0} stocks: string
+msgid "Stocks: {0}"
+msgstr ""
+
 #: src/renderer/pages/spectate/share_gameplay_block/broadcast_panel.messages.ts:7:24
 msgid "Stop Broadcast"
 msgstr "Parar Transmissão"
@@ -1864,6 +1909,19 @@ msgstr "Isso removerá todas as suas configurações de {0}."
 
 #: src/renderer/pages/spectate/auto_refresh_toggle/auto_refresh_toggle.messages.ts:2:24
 msgid "Time before auto-refresh turns off again. Click to extend by an hour."
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:8:19
+msgid "Time mode"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:14:24
+msgid "Timer counts up"
+msgstr ""
+
+#: src/renderer/pages/replays/replay_browser/replay_file/replay_file.messages.ts:12:28
+#. {0} time: string
+msgid "Timer: {0}"
 msgstr ""
 
 #: src/renderer/components/login_form/login_form.messages.ts:8:35

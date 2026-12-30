@@ -33,6 +33,11 @@ export type GameInfo = {
   lastFrame: number | undefined;
   timerType: number | undefined;
   startingTimerSeconds: number | undefined;
+  inGameMode: number | undefined;
+  friendlyFireEnabled: boolean | undefined;
+  itemSpawnBehavior: number | undefined;
+  damageRatio: number | undefined;
+  minorScene: number | undefined;
 };
 
 export type FolderResult = {

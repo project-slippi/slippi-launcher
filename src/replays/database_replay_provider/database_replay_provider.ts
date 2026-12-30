@@ -1,4 +1,5 @@
 import { chunk } from "@common/chunk";
+import { groupBy } from "@common/group_by";
 import type { ReplayFilter } from "@database/filters/types";
 import { FileRepository } from "@database/repositories/file_repository";
 import { GameRepository } from "@database/repositories/game_repository";
@@ -6,8 +7,8 @@ import { PlayerRepository } from "@database/repositories/player_repository";
 import type { Database, FileRecord, GameRecord, NewFile, NewGame, NewPlayer, PlayerRecord } from "@database/schema";
 import { boolToInt, boolToIntOrNull } from "@database/utils";
 import type { FileResult, Progress, ReplayProvider } from "@replays/types";
-import type { StadiumStatsType, StatsType } from "@slippi/slippi-js/node";
-import { SlippiGame } from "@slippi/slippi-js/node";
+import type { GameStartType, StadiumStatsType, StatsType } from "@slippi/slippi-js/node";
+import { GameMode, SlippiGame } from "@slippi/slippi-js/node";
 import { shell } from "electron";
 import log from "electron-log";
 import { pathExists } from "fs-extra";
@@ -28,6 +29,8 @@ const INSERT_REPLAY_BATCH_SIZE = 500;
 // SQLite has a limit of 999 parameters per query (SQLITE_MAX_VARIABLE_NUMBER)
 // We use a conservative batch size to stay well under this limit for DELETE and IN operations
 const SQLITE_PARAM_LIMIT_BATCH_SIZE = 500;
+
+type GameRules = Pick<GameRecord, "in_game_mode" | "friendly_fire" | "item_spawn" | "damage_ratio" | "minor_scene">;
 
 export class DatabaseReplayProvider implements ReplayProvider {
   private currentSearchRequestId = 0;
@@ -148,8 +151,18 @@ export class DatabaseReplayProvider implements ReplayProvider {
       nextIdInclusive: record._id,
     }));
 
+    const filledRecords = await this.fillMissingGameRules(recordsToReturn);
+
+    if (this.isRequestSuperseded(requestId)) {
+      return {
+        files: [],
+        continuation: undefined,
+        totalCount: 0,
+      };
+    }
+
     const mapStartTime = Date.now();
-    const files = await this.mapGameAndFileRecordsToFileResult(recordsToReturn);
+    const files = await this.mapGameAndFileRecordsToFileResult(filledRecords);
     const mapDuration = Date.now() - mapStartTime;
     log.info(`[Request ${requestId}] Player mapping completed in ${mapDuration}ms`);
 
@@ -339,6 +352,80 @@ export class DatabaseReplayProvider implements ReplayProvider {
       const players = playerMap.get(gameRecord._id) ?? [];
       return mapGameRecordToFileResult(gameRecord, players);
     });
+  }
+
+  /**
+   * Read the rules of games that were indexed before rules were stored, and save them.
+   * @param records - The records of one page of results
+   * @returns The records, with rules filled in where they could be read
+   */
+  private async fillMissingGameRules(records: (GameRecord & FileRecord)[]): Promise<(GameRecord & FileRecord)[]> {
+    const missing = records.filter(
+      (record) => (record.mode === GameMode.VS || record.mode === GameMode.ONLINE) && record.item_spawn === null,
+    );
+    if (missing.length === 0) {
+      return records;
+    }
+
+    const rulesByGameId = new Map<number, GameRules>();
+    const errors: unknown[] = [];
+    const addRules = (record: GameRecord, settings: GameStartType | undefined) => {
+      if (settings) {
+        rulesByGameId.set(record._id, getGameRules(settings));
+      } else {
+        errors.push("No game settings found");
+      }
+    };
+
+    for (const [folder, folderRecords] of Object.entries(groupBy(missing, (record) => record.folder))) {
+      if (!(await pathExists(folder))) {
+        continue;
+      }
+
+      if (this.workerPool) {
+        try {
+          const filenames = folderRecords.map((record) => record.name);
+          const parseResults = await this.workerPool.parseReplayFileBatch(folder, filenames);
+          const resultsByName = new Map(parseResults.map((result) => [result.filename, result]));
+          for (const record of folderRecords) {
+            const result = resultsByName.get(record.name);
+            if (result?.success) {
+              addRules(record, result.data?.settings);
+            } else {
+              errors.push(result?.error);
+            }
+          }
+        } catch (err) {
+          errors.push(...folderRecords.map(() => err));
+        }
+      } else {
+        for (const record of folderRecords) {
+          try {
+            const { settings } = await this.parseReplayFile(folder, record.name);
+            addRules(record, settings);
+          } catch (err) {
+            errors.push(err);
+          }
+        }
+      }
+    }
+
+    if (errors.length > 0) {
+      log.warn(`Failed to read the game rules of ${errors.length} replay(s): `, errors[0]);
+    }
+
+    try {
+      await this.db.transaction().execute(async (trx) => {
+        for (const [gameId, rules] of rulesByGameId) {
+          await GameRepository.setMissingGameRules(trx, gameId, rules);
+        }
+      });
+    } catch (err) {
+      log.warn("Failed to save game rules: ", err);
+      return records;
+    }
+
+    return records.map((record) => ({ ...record, ...rulesByGameId.get(record._id) }));
   }
 
   /**
@@ -719,9 +806,20 @@ function generateNewGame(file: FileRecord, parsedInfo: ParsedFileInfo): NewGame 
     session_id: sessionId,
     game_number: settings.matchInfo?.gameNumber ?? undefined,
     tiebreak_number: settings.matchInfo?.tiebreakerNumber ?? undefined,
+    ...getGameRules(settings),
   };
 
   return newGame;
+}
+
+function getGameRules(settings: GameStartType): GameRules {
+  return {
+    in_game_mode: settings.inGameMode ?? null,
+    friendly_fire: boolToIntOrNull(settings.friendlyFireEnabled) ?? null,
+    item_spawn: settings.itemSpawnBehavior ?? null,
+    damage_ratio: settings.gameInfoBlock?.damageRatio ?? null,
+    minor_scene: settings.scene ?? null,
+  };
 }
 
 function generateNewPlayers(gameId: number, parsedInfo: ParsedFileInfo): NewPlayer[] {

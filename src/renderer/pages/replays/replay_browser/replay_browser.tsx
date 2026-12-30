@@ -226,6 +226,7 @@ export const ReplayBrowser = React.memo(() => {
                 display: flex;
                 flex-direction: column;
                 flex: 1;
+                min-width: 0;
               `}
             >
               <FilterToolbar ref={searchInputRef} />

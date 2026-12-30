@@ -20,6 +20,10 @@ export function convertFrameCountToDurationString(frameCount: number, format: "s
   }
 }
 
+export function formatTimerSeconds(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 export function monthDayHourFormat(date: Date, options?: FormatOptions): string {
   return format(date, "PP · p", options);
 }
