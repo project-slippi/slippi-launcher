@@ -377,8 +377,6 @@ export class DatabaseReplayProvider implements ReplayProvider {
       }
     };
 
-    // One folder and one pool call at a time: the pool manager does not share a pool that is
-    // still starting, so concurrent calls would each create their own.
     for (const [folder, folderRecords] of Object.entries(groupBy(missing, (record) => record.folder))) {
       if (!(await pathExists(folder))) {
         continue;

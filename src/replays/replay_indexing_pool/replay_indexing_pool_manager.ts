@@ -14,6 +14,7 @@ const IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes of inactivity before shuttin
  */
 export class ReplayIndexingPoolManager {
   private pool: ReplayIndexingPool | null = null;
+  private startingPool: Promise<ReplayIndexingPool> | null = null;
   private idleTimer: NodeJS.Timeout | null = null;
   private isShuttingDown = false;
 
@@ -39,7 +40,14 @@ export class ReplayIndexingPoolManager {
       }
     }
 
-    // Create new pool
+    // Overlapping calls share the pool that is still starting
+    this.startingPool ??= this.startPool().finally(() => {
+      this.startingPool = null;
+    });
+    return this.startingPool;
+  }
+
+  private async startPool(): Promise<ReplayIndexingPool> {
     log.info("Creating worker pool on-demand");
     const pool = createReplayIndexingPool();
     await pool.initialize();
